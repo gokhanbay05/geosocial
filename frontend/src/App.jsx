@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import MapView from "./components/map/Map";
 import LayoutOverlay from "./components/layout/LayoutOverlay";
@@ -9,11 +9,29 @@ import { useAuthStore } from "./store/useAuthStore";
 import { Spinner } from "./components/core/Spinner";
 import { useChatStore } from "./store/useChatStore";
 import { useSettingsStore } from "./store/useSettingsStore";
+import { initAnalytics, trackEvent } from "./lib/analytics";
 
 export default function App() {
   const { checkAuth, isCheckingAuth, isAuthenticated, user } = useAuthStore();
   const { connectSocket, disconnectSocket } = useChatStore();
   const { theme } = useSettingsStore();
+  const location = useLocation();
+  const prevAuthRef = useRef(false);
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    trackEvent("Sayfa", location.pathname);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    if (isAuthenticated && !prevAuthRef.current) {
+      trackEvent("Oturum", "Kullanıcı giriş yaptı / Harita açıldı");
+    }
+    prevAuthRef.current = isAuthenticated;
+  }, [isAuthenticated]);
 
   useEffect(() => {
     const root = window.document.documentElement;

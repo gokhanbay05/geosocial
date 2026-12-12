@@ -17,6 +17,7 @@ import userRoutes from "./routes/user.routes.js";
 import postRoutes from "./routes/post.routes.js";
 import commentRoutes from "./routes/comment.routes.js";
 import chatRoutes from "./routes/chat.routes.js";
+import analyticsRoutes from "./routes/analytics.routes.js";
 
 import { app, server, io } from "./socket/socket.js";
 
@@ -62,6 +63,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/posts", postRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/chat", chatRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 app.get("/", (req, res) => {
   res.send("GeoSocial API is running...");
